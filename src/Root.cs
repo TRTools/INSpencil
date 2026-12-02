@@ -845,10 +845,10 @@ namespace gInk
 			gpPenWidthVisible = false;
             switch(ToolbarOrientation)
             {
-                case Orientation.toLeft: FormCollection.btDock.BackgroundImage = gInk.Properties.Resources.dockback; break;
-                case Orientation.toRight: FormCollection.btDock.BackgroundImage = gInk.Properties.Resources.dock; break;
-                case Orientation.toUp: FormCollection.btDock.BackgroundImage = gInk.Properties.Resources.dockbackV ; break;
-                case Orientation.toDown: FormCollection.btDock.BackgroundImage = gInk.Properties.Resources.dockV; break;
+                case Orientation.toLeft: FormCollection.btDock.BackgroundImage = ThemeIcons.Themed(gInk.Properties.Resources.dockback); break;
+                case Orientation.toRight: FormCollection.btDock.BackgroundImage = ThemeIcons.Themed(gInk.Properties.Resources.dock); break;
+                case Orientation.toUp: FormCollection.btDock.BackgroundImage = ThemeIcons.Themed(gInk.Properties.Resources.dockbackV); break;
+                case Orientation.toDown: FormCollection.btDock.BackgroundImage = ThemeIcons.Themed(gInk.Properties.Resources.dockV); break;
             }
             FormCollection.ButtonsEntering = -1;
 			UponButtonsUpdate |= 0x2;
@@ -865,10 +865,10 @@ namespace gInk
 			Docked = false;
             switch (ToolbarOrientation)
             {
-                case Orientation.toLeft: FormCollection.btDock.BackgroundImage = gInk.Properties.Resources.dock; break;
-                case Orientation.toRight: FormCollection.btDock.BackgroundImage = gInk.Properties.Resources.dockback; break;
-                case Orientation.toUp: FormCollection.btDock.BackgroundImage = gInk.Properties.Resources.dockV; break;
-                case Orientation.toDown: FormCollection.btDock.BackgroundImage = gInk.Properties.Resources.dockbackV; break;
+                case Orientation.toLeft: FormCollection.btDock.BackgroundImage = ThemeIcons.Themed(gInk.Properties.Resources.dock); break;
+                case Orientation.toRight: FormCollection.btDock.BackgroundImage = ThemeIcons.Themed(gInk.Properties.Resources.dockback); break;
+                case Orientation.toUp: FormCollection.btDock.BackgroundImage = ThemeIcons.Themed(gInk.Properties.Resources.dockV); break;
+                case Orientation.toDown: FormCollection.btDock.BackgroundImage = ThemeIcons.Themed(gInk.Properties.Resources.dockbackV); break;
             }
 			FormCollection.ButtonsEntering = 1;
 			UponButtonsUpdate |= 0x2;
@@ -1672,6 +1672,9 @@ namespace gInk
                                     Gray2[i] = Int32.Parse(tab[i]);
                             };
                             break;
+                        case "TOOLBAR_THEME": // INStools Ink: light or dark toolbar icons
+                            ThemeIcons.Dark = sPara.Trim().Equals("dark", StringComparison.OrdinalIgnoreCase);
+                            break;
                         case "TOOLBAR_COLOR": // if not defined, no window else 2 to 4 integers Top,Left,[Width/Height,[Opacity]]
                             tab = sPara.Split(',');
                             if (tab.Length == 4)
@@ -2471,6 +2474,9 @@ namespace gInk
                             break;
                         case "GRAYBOARD2":
                             sPara = Gray2[0].ToString() + "," + Gray2[1].ToString() + "," + Gray2[2].ToString() + "," + Gray2[3].ToString();
+                            break;
+                        case "TOOLBAR_THEME":
+                            sPara = ThemeIcons.Dark ? "dark" : "light";
                             break;
                         case "TOOLBAR_COLOR":
                             sPara = ToolbarBGColor[0].ToString() + "," + ToolbarBGColor[1].ToString() + "," + ToolbarBGColor[2].ToString() + "," + ToolbarBGColor[3].ToString();

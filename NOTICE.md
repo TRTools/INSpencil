@@ -16,4 +16,5 @@ The full MIT License text is in `license.txt` (installed as `LICENSE-gInk.txt`).
 * SharpDX 4.2.0 (MIT License)
 * GameOverlay.Net 4.3.1 (MIT License)
 * Cyotek.Windows.Forms.ColorPicker (MIT License)
-* Some button icons are designed by Freepik.com.
+* Toolbar icons: Fluent UI System Icons, Copyright (c) 2020 Microsoft Corporation. MIT License. https://github.com/microsoft/fluentui-system-icons
+* Some remaining icons (clipart, arrow heads, cursors) come from ppInk. Some are designed by Freepik.com.

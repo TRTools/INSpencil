@@ -30,6 +30,9 @@ Settings are in `%APPDATA%\INStools Ink` when the app is installed in Program Fi
 
 * New name: INStools Ink. The exe is `INStoolsInk.exe`.
 * New tray and app icons.
+* New toolbar icons (Fluent UI System Icons, filled). The active tool shows a blue tile.
+* Toolbar has rounded corners and a hover state.
+* Dark toolbar option. In `config.ini`, set `Toolbar_Theme = dark`. The default light toolbar colour is now 243,243,243.
 * Settings folder is `%APPDATA%\INStools Ink` (not `%APPDATA%\ppInk`). You can install ppInk and INStools Ink on the same computer.
 * After an upgrade, the app refreshes its resource files in the settings folder. ppInk did this only one time. Your `config.ini`, `pens.ini` and `hotkeys.ini` stay.
 * The solution now builds **Release x64** as a real Release build. Before, it mapped to Debug x64.
@@ -49,6 +52,10 @@ If you get this crash:
 3. Start INStools Ink again.
 
 This script replaces the system `microsoft.ink.dll` in the 64 bit GAC with the July 2025 copy. It keeps a backup with the extension `.sav`. Some users report that it does not fix the crash.
+
+## Toolbar icons
+
+The script `tools/make_toolbar_icons.py` makes the toolbar icons from Fluent UI System Icons. Use it if you change an icon. The script header gives the steps. The dark theme recolours the icons at run time (`src/ThemeIcons.cs`), so you do not need a second icon set.
 
 ## Build
 

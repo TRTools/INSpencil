@@ -300,7 +300,10 @@ namespace gInk
 				drawwidth = gpbl + fullwidth - left;
 
             if (redrawbuttons && Root.FormCollection.gpButtons.Width>0 && Root.FormCollection.gpButtons.Height>0)
+            {
                 Root.FormCollection.gpButtons.DrawToBitmap(gpButtonsImage, new Rectangle(0, 0, Root.FormCollection.gpButtonsWidth, Root.FormCollection.gpButtonsHeight));
+                ThemeIcons.RoundCorners(gpButtonsImage, Root.FormCollection.gpButtonsWidth, Root.FormCollection.gpButtonsHeight); // INStools Ink
+            }
 
             if (exiting)
 			{
@@ -327,7 +330,10 @@ namespace gInk
 				left = Root.FormCollection.gpPenWidth.Left;
 				width = Root.FormCollection.gpPenWidth.Width;
 				if (redrawbuttons)
+				{
 					Root.FormCollection.gpPenWidth.DrawToBitmap(gpPenWidthImage, new Rectangle(0, 0, width, height));
+					ThemeIcons.RoundCorners(gpPenWidthImage, width, height); // INStools Ink
+				}
 
                 g.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceCopy;
                 g.FillRectangle(TransparentBrush, left, top, width, height);
@@ -341,7 +347,10 @@ namespace gInk
                 left = Root.FormCollection.gpSubTools.Left;
                 width = Root.FormCollection.gpSubTools.Width;
                 if (redrawbuttons)
+                {
                     Root.FormCollection.gpSubTools.DrawToBitmap(gpSubToolsImage, new Rectangle(0, 0, width, height));
+                    ThemeIcons.RoundCorners(gpSubToolsImage, width, height); // INStools Ink
+                }
 
                 g.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceCopy;
                 g.FillRectangle(TransparentBrush, left, top, width, height);

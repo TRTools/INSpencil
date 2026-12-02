@@ -318,6 +318,12 @@ namespace gInk
 
         public static Bitmap getImgFromDiskOrRes(string name, string[] exts = null)
         {
+            // INStools Ink: dark theme recolours toolbar icons (see ThemeIcons.cs)
+            return ThemeIcons.Apply(getImgFromDiskOrResRaw(name, exts), name);
+        }
+
+        private static Bitmap getImgFromDiskOrResRaw(string name, string[] exts = null)
+        {
             string filename;
             if (Path.HasExtension(name))
                 exts = new string[] { "" };
@@ -686,9 +692,13 @@ namespace gInk
             TagItalic = Root.TagItalic;
             TagSize = Root.TagSize;
 
-            gpButtons.BackColor = Color.FromArgb(Root.ToolbarBGColor[0], Root.ToolbarBGColor[1], Root.ToolbarBGColor[2], Root.ToolbarBGColor[3]);
-            gpPenWidth.BackColor = Color.FromArgb(Root.ToolbarBGColor[0], Root.ToolbarBGColor[1], Root.ToolbarBGColor[2], Root.ToolbarBGColor[3]);
-            gpSubTools.BackColor = Color.FromArgb(Root.ToolbarBGColor[0], Root.ToolbarBGColor[1], Root.ToolbarBGColor[2], Root.ToolbarBGColor[3]);
+            // INStools Ink: theme aware toolbar colour, dark icons, hover state
+            gpButtons.BackColor = ThemeIcons.ToolbarColor(Root.ToolbarBGColor);
+            gpPenWidth.BackColor = ThemeIcons.ToolbarColor(Root.ToolbarBGColor);
+            gpSubTools.BackColor = ThemeIcons.ToolbarColor(Root.ToolbarBGColor);
+            ThemeIcons.ApplyToControls(this);
+            ThemeIcons.AttachHover(gpButtons, () => Root.UponButtonsUpdate |= 0x2);
+            ThemeIcons.AttachHover(gpSubTools, () => Root.UponButtonsUpdate |= 0x2);
 
             longClickTimer.Interval = (int)(Root.LongClickTime * 1000 + 100);
 
@@ -7002,9 +7012,9 @@ namespace gInk
         {
             /* work in progress
             if((sender as Button).RightToLeft == RightToLeft.No)
-                (sender as Button).BackgroundImage = global::gInk.Properties.Resources.blackboard;
+                (sender as Button).BackgroundImage = ThemeIcons.Themed(global::gInk.Properties.Resources.blackboard);
             else 
-                (sender as Button).BackgroundImage = global::gInk.Properties.Resources.garbage;
+                (sender as Button).BackgroundImage = ThemeIcons.Themed(global::gInk.Properties.Resources.garbage);
             */
             btClear.BackgroundImage = getImgFromDiskOrRes("garbage", ImageExts);
             //Console.WriteLine("R2L " + (sender as Button).Name + " . " + (sender as Button).RightToLeft.ToString());
