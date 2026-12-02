@@ -9,7 +9,7 @@ The full feature manual is in [docs/ppInk-README.md](docs/ppInk-README.md). All 
 ## Install
 
 1. Go to the **Releases** page of this repo.
-2. Download `INStoolsInk-Setup-<version>.exe`.
+2. Download `INStoolsInk-Setup-<version>.exe` from the newest version release, or from **Latest build**.
 3. Run it.
 4. Select **Install for all users** (admin) or **Install for me only** (no admin).
 
@@ -54,7 +54,7 @@ This script replaces the system `microsoft.ink.dll` in the 64 bit GAC with the J
 
 The GitHub Actions workflow builds everything on a Windows runner.
 
-* A push to `main` builds the installer and the Intune package as a workflow artifact.
+* A push to `main` builds the installer and the Intune package. It replaces the **Latest build** prerelease on the Releases page (tag `latest`).
 * A tag `vMAJOR.MINOR.PATCH` (for example `v1.0.0`) also publishes a GitHub Release.
 
 To release a new version, run these in a normal (not admin) terminal in the repo folder:

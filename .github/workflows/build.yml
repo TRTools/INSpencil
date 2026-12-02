@@ -82,6 +82,31 @@ jobs:
             release/*.exe
             release/intune/*.intunewin
 
+      # Each push to main replaces the "latest" prerelease, so the newest installer is always on the Releases page.
+      - name: Remove old Latest build release
+        if: github.ref == 'refs/heads/main'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete latest --cleanup-tag --yes -R "${{ github.repository }}" 2>$null
+          $global:LASTEXITCODE = 0
+
+      - name: Publish Latest build release
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          target_commitish: ${{ github.sha }}
+          name: Latest build (${{ steps.ver.outputs.full }})
+          prerelease: true
+          body: |
+            Automatic build of main, commit ${{ github.sha }}.
+            For a fixed version, use a v* release.
+          files: |
+            release/*.exe
+            release/intune/*.intunewin
+
       - name: Publish GitHub Release
         if: github.ref_type == 'tag'
         uses: softprops/action-gh-release@v2
