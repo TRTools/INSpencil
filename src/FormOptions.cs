@@ -113,7 +113,7 @@ namespace gInk
             ToolbarDwg.BackColor = Color.FromArgb(Root.ToolbarBGColor[0], Root.ToolbarBGColor[1], Root.ToolbarBGColor[2], Root.ToolbarBGColor[3]);
             ToolbarOrientationBtn.BackgroundImage = ToolBarOrientationIcons[Root.ToolbarOrientation];
             if(Root.StampFileNames.Count != Root.FormCollection.ClipartsDlg.ImageListViewer.Items.Count 
-                && MessageBox.Show(Root.Local.QuestionClipArtUpdate,"ppInk",MessageBoxButtons.YesNo)==DialogResult.Yes)
+                && MessageBox.Show(Root.Local.QuestionClipArtUpdate,"INStools Ink",MessageBoxButtons.YesNo)==DialogResult.Yes)
             {
                 Root.StampFileNames.Clear();
                 foreach (ListViewItem it in Root.FormCollection.ClipartsDlg.ImageListViewer.Items)
@@ -420,7 +420,7 @@ namespace gInk
                 if (i < 0) i = sin.Length;
                 return sin.Substring(0, i);
             }
-			this.Text = Root.Local.MenuEntryOptions + " - ppInk";
+			this.Text = Root.Local.MenuEntryOptions + " - INStools Ink";
 			VideoTabCtrl.TabPages[0].Text = Root.Local.OptionsTabGeneral;
 			VideoTabCtrl.TabPages[1].Text = Root.Local.OptionsTabPens;
 			VideoTabCtrl.TabPages[2].Text = Root.Local.OptionsTabHotkeys;

@@ -559,7 +559,7 @@ namespace gInk
 
             Size size = SystemInformation.SmallIconSize;
 			trayIcon = new NotifyIcon();
-			trayIcon.Text = "ppInk";
+			trayIcon.Text = "INStools Ink";
 			trayIcon.ContextMenu = trayMenu;
 			trayIcon.Visible = true;
 			trayIcon.MouseClick += TrayIcon_Click;
@@ -2913,7 +2913,7 @@ public int PixelToHiMetric(double pi)
             return false;
         }
 
-        public String InputBox(string prompt="", string title="ppInk", string deflt="")
+        public String InputBox(string prompt="", string title="INStools Ink", string deflt="")
         {
             Size size = new System.Drawing.Size(300, 100);
             Form inputBox = new Form();      

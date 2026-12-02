@@ -1,0 +1,93 @@
+name: Build INStools Ink
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/setup-msbuild@v2
+
+      - uses: NuGet/setup-nuget@v2
+
+      - name: Restore NuGet packages
+        run: nuget restore ppInk.sln
+
+      - name: Set version
+        id: ver
+        shell: pwsh
+        run: |
+          if ("${{ github.ref_type }}" -eq "tag") {
+            $v = "${{ github.ref_name }}".TrimStart('v')
+            if ($v -notmatch '^\d+\.\d+\.\d+$') { throw "Tag must be vMAJOR.MINOR.PATCH, for example v1.0.0" }
+            $full = "$v.0"
+          } else {
+            $info = Get-Content src/Properties/AssemblyInfo.cs -Raw
+            $base = [regex]::Match($info, 'AssemblyFileVersion\("(\d+\.\d+\.\d+)').Groups[1].Value
+            $v = "$base"
+            $full = "$base.${{ github.run_number }}"
+          }
+          $p = "src/Properties/AssemblyInfo.cs"
+          $s = Get-Content $p -Raw
+          $s = $s -replace 'AssemblyVersion\("[^"]*"\)', "AssemblyVersion(`"$full`")"
+          $s = $s -replace 'AssemblyFileVersion\("[^"]*"\)', "AssemblyFileVersion(`"$full`")"
+          Set-Content $p $s -NoNewline
+          "version=$v" >> $env:GITHUB_OUTPUT
+          "full=$full" >> $env:GITHUB_OUTPUT
+          Write-Host "Version $v ($full)"
+
+      - name: Build Release x64
+        run: msbuild ppInk.sln -m -p:Configuration=Release -p:Platform=x64 "-p:PostBuildEvent=" -v:minimal
+
+      - name: Check build output
+        shell: pwsh
+        run: |
+          if (-not (Test-Path ppInk/INStoolsInk.exe)) { throw "INStoolsInk.exe not found in ppInk folder" }
+          (Get-Item ppInk/INStoolsInk.exe).VersionInfo | Format-List FileVersion, ProductName
+
+      - name: Build installer (Inno Setup)
+        shell: pwsh
+        run: |
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) {
+            choco install innosetup -y --no-progress
+          }
+          $iscc = (Get-Command iscc -ErrorAction SilentlyContinue).Source
+          if (-not $iscc) { $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" }
+          & $iscc "/DAppVersion=${{ steps.ver.outputs.version }}" installer\INStoolsInk.iss
+          if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
+
+      - name: Build Intune package (.intunewin)
+        shell: pwsh
+        run: |
+          $tool = "$env:RUNNER_TEMP\IntuneWinAppUtil.exe"
+          Invoke-WebRequest "https://github.com/microsoft/Microsoft-Win32-Content-Prep-Tool/raw/master/IntuneWinAppUtil.exe" -OutFile $tool
+          $setup = "INStoolsInk-Setup-${{ steps.ver.outputs.version }}.exe"
+          New-Item -ItemType Directory -Force release\intune | Out-Null
+          & $tool -c release -s $setup -o release\intune -q
+          if (-not (Get-ChildItem release\intune\*.intunewin)) { throw "intunewin not created" }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: INStoolsInk-${{ steps.ver.outputs.full }}
+          path: |
+            release/*.exe
+            release/intune/*.intunewin
+
+      - name: Publish GitHub Release
+        if: github.ref_type == 'tag'
+        uses: softprops/action-gh-release@v2
+        with:
+          name: INStools Ink ${{ steps.ver.outputs.version }}
+          files: |
+            release/*.exe
+            release/intune/*.intunewin
+          generate_release_notes: true

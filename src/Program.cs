@@ -167,11 +167,17 @@ namespace gInk
             catch
             {
                 if (runningFolder == programFolder || runningFolder == "$")
-                    runningFolder = "%APPDATA%" + "\\ppInk\\";
+                    runningFolder = "%APPDATA%" + "\\INStools Ink\\";
                 runningFolder = Environment.ExpandEnvironmentVariables(runningFolder);
                 if (!runningFolder.EndsWith("\\"))
                     runningFolder += "\\";
-                if (!File.Exists(runningFolder+"files_copied"))
+                // INStools Ink: copy again when the version changes, so an upgrade refreshes
+                // resources in the user folder. User INI files are not overwritten (see below).
+                string copiedMarker = runningFolder + "files_copied";
+                string currentVersion = Assembly.GetExecutingAssembly().GetName().Version.ToString();
+                bool filesUpToDate = false;
+                try { filesUpToDate = File.Exists(copiedMarker) && File.ReadAllText(copiedMarker).Trim() == currentVersion; } catch { }
+                if (!filesUpToDate)
                 {
                     string[] NON_COPY_EXTS = { ".DLL", ".EXE", ".W32", ".X64", ".MD", ".ZIP", ".LNK", ".PDB", };
                     string[] INI_FILES = { "CONFIG.INI", "HOTKEYS.INI", "PENS.INI",};
@@ -186,6 +192,7 @@ namespace gInk
                             File.Copy(f, f1, true);
                         }
                     }
+                    try { File.WriteAllText(copiedMarker, currentVersion); } catch { }
                 }
             }
             Directory.SetCurrentDirectory(runningFolder);
@@ -201,7 +208,7 @@ namespace gInk
                 DateTime lastModified = System.IO.File.GetLastWriteTime(Environment.GetCommandLineArgs()[0]);
                 string errorMsg = "UIThreadException\r\n\r\n";
                 errorMsg += "version "+Assembly.GetExecutingAssembly().GetName().Version.ToString() + " built on " + Build.Timestamp + "\r\n";
-                errorMsg += "Oops, ppInk crashed! Please include the following information if you plan to contact the developers (a copy of the following information is stored in crash.txt in the application folder):\r\n\r\n";
+                errorMsg += "Oops, INStools Ink crashed! Please include the following information when you report the problem (a copy of the following information is stored in crash.txt in the application folder):\r\n\r\n";
 				errorMsg += ex.Message + "\r\n\r\n";
 				errorMsg += "Stack Trace:\r\n" + ex.StackTrace + "\r\n\r\n";
 				WriteErrorLog(errorMsg);
@@ -234,7 +241,7 @@ namespace gInk
                 DateTime lastModified = System.IO.File.GetLastWriteTime(Environment.GetCommandLineArgs()[0]);
                 string errorMsg = "UnhandledException\r\n\r\n";
                 errorMsg += "version "+Assembly.GetExecutingAssembly().GetName().Version.ToString() + " built on " + Build.Timestamp + "\r\n";
-                errorMsg += "Oops, ppInk crashed! Please include the following information if you plan to contact the developers:\r\n\r\n";
+                errorMsg += "Oops, INStools Ink crashed! Please include the following information when you report the problem:\r\n\r\n";
 				errorMsg += ex.Message + "\r\n\r\n";
 				errorMsg += "Stack Trace:\r\n" + ex.StackTrace + "\r\n\r\n";
 				WriteErrorLog(errorMsg);

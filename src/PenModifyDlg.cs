@@ -262,7 +262,7 @@ namespace gInk
         {
             if (getWidth() == 0)
             {
-                switch (MessageBox.Show(Root.Local.QuestionMinWidth, "ppInk", MessageBoxButtons.YesNoCancel))
+                switch (MessageBox.Show(Root.Local.QuestionMinWidth, "INStools Ink", MessageBoxButtons.YesNoCancel))
                 {
                     case DialogResult.Cancel:
                         e.Cancel = true;

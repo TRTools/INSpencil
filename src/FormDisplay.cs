@@ -170,7 +170,7 @@ namespace gInk
                     {
                         IsTopmost = true,
                         IsVisible = true,
-                        Title = "ppInk DX"
+                        Title = "INStools Ink DX"
                     };
                     DXwindow.Create();
                     DXwindow.PlaceAbove(this.Handle);

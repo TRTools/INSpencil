@@ -2947,7 +2947,7 @@ namespace gInk
                     {
                         st = string.Format(MeasureNumberFormat, "{0:N}", f);
                         AllowInteractions(true);
-                        st = Root.InputBox(Root.Local.ReScalePrompt + " (" + Root.Measure2Unit + ")", "ppInk", st);
+                        st = Root.InputBox(Root.Local.ReScalePrompt + " (" + Root.Measure2Unit + ")", "INStools Ink", st);
                         AllowInteractions(false);
                         if (st == "")
                             break;

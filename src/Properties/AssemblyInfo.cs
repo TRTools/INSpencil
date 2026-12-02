@@ -6,12 +6,12 @@ using System.Runtime.InteropServices;
 // General Information about an assembly is controlled through the following 
 // set of attributes. Change these attribute values to modify the information
 // associated with an assembly.
-[assembly: AssemblyTitle("ppInk")]
-[assembly: AssemblyDescription("A tiny screen whiteboard software")]
+[assembly: AssemblyTitle("INStools Ink")]
+[assembly: AssemblyDescription("INStools Ink screen annotation tool, based on ppInk and gInk")]
 [assembly: AssemblyConfiguration("")]
-[assembly: AssemblyCompany("")]
-[assembly: AssemblyProduct("ppInk from gInk")]
-[assembly: AssemblyCopyright("Copyright © 2019 Weizhi Nai - © 2020-2024 Pubpub-ZZ")]
+[assembly: AssemblyCompany("TRTools")]
+[assembly: AssemblyProduct("INStools Ink")]
+[assembly: AssemblyCopyright("Copyright © 2016-2020 Weizhi Nai - © 2020-2026 Pubpub-ZZ - © 2026 TRTools")]
 [assembly: AssemblyTrademark("")]
 [assembly: AssemblyCulture("")]
 
@@ -33,7 +33,7 @@ using System.Runtime.InteropServices;
 // You can specify all the values or you can default the Build and Revision Numbers 
 // by using the '*' as shown below:
 // [assembly: AssemblyVersion("1.0.*")]
-[assembly: AssemblyVersion("1.9.100.*")]
-[assembly: AssemblyFileVersion("1.9.100.*")]
+[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyFileVersion("1.0.0.0")]
 [assembly: NeutralResourcesLanguage("en-US")]
 
