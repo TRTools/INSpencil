@@ -1639,6 +1639,8 @@ namespace gInk
 							if (tab.Length >= 2) { FormTop = Int32.Parse(tab[0]);FormLeft = Int32.Parse(tab[1]); };
 							if (tab.Length >= 3 ) { FormWidth = Int32.Parse(tab[2]); }
 							if (tab.Length >= 4) { FormOpacity = Int32.Parse(tab[3]); }
+							// INStools Ink: old ppInk default (48 px, 50 percent) is hard to see; use 56 px, 90 percent
+							if (tab.Length >= 4 && FormWidth == 48 && Math.Abs(FormOpacity) == 50) { FormWidth = 56; FormOpacity = Math.Sign(FormOpacity) * 90; }
 							break;
                         case "INKING_AREA": // 4 integers
                             tab = sPara.Split(',');

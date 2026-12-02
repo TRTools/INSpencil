@@ -315,10 +315,10 @@ def picker_icon(w, h):
 
 
 def floating_icon(w, h):
-    def fn(d, W, H, big):
-        d.rounded_rectangle([SS, SS, W - SS - 1, H - SS - 1], radius=W * 0.22, fill=BRAND + (255,))
-    base = supersampled(w, h, fn)
-    return place(base, fluent('inking_tool', int(w * 0.70), WHITE))
+    """Same picture as the app icon (src/app.ico, made by tools/make_icons.py)."""
+    ico = Image.open(os.path.join(SRC, 'app.ico'))
+    ico.size = max(ico.info['sizes'])
+    return ico.convert('RGBA').resize((w, h), Image.LANCZOS)
 
 
 # ------------------------------------------------------------- pens
