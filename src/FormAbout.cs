@@ -33,7 +33,7 @@ namespace gInk
             about += "INStools Ink changes (c) 2026 TRTools\r\n";
             about += "Licensed under MIT\r\n";
 			about += "https://github.com/pubpub-zz/ppInk\r\n";
-			about += "https://github.com/TRTools/instools-ink\r\n";
+			about += "https://github.com/TRTools/INSpencil\r\n";
 			about += "\r\n";
 			about += "Credits:\r\n";
 			about += "Some button icons are designed by Freepik.com.\r\n";
