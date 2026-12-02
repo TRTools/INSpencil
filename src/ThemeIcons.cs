@@ -21,6 +21,9 @@ namespace gInk
         /// <summary>True when config.ini has Toolbar_Theme = dark.</summary>
         public static bool Dark = false;
 
+        /// <summary>Value saved to config.ini. The Options switch changes it; Dark changes at the next start.</summary>
+        public static bool DarkSetting = false;
+
         static readonly int[] LightGlyph = { 0x24, 0x24, 0x24 };
         static readonly int[] LightAccent = { 0x00, 0x67, 0xC0 };
         static readonly int[] DarkGlyph = { 0xF3, 0xF3, 0xF3 };

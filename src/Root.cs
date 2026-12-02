@@ -1673,7 +1673,7 @@ namespace gInk
                             };
                             break;
                         case "TOOLBAR_THEME": // INStools Ink: light or dark toolbar icons
-                            ThemeIcons.Dark = sPara.Trim().Equals("dark", StringComparison.OrdinalIgnoreCase);
+                            ThemeIcons.Dark = ThemeIcons.DarkSetting = sPara.Trim().Equals("dark", StringComparison.OrdinalIgnoreCase);
                             break;
                         case "TOOLBAR_COLOR": // if not defined, no window else 2 to 4 integers Top,Left,[Width/Height,[Opacity]]
                             tab = sPara.Split(',');
@@ -2476,7 +2476,7 @@ namespace gInk
                             sPara = Gray2[0].ToString() + "," + Gray2[1].ToString() + "," + Gray2[2].ToString() + "," + Gray2[3].ToString();
                             break;
                         case "TOOLBAR_THEME":
-                            sPara = ThemeIcons.Dark ? "dark" : "light";
+                            sPara = ThemeIcons.DarkSetting ? "dark" : "light";
                             break;
                         case "TOOLBAR_COLOR":
                             sPara = ToolbarBGColor[0].ToString() + "," + ToolbarBGColor[1].ToString() + "," + ToolbarBGColor[2].ToString() + "," + ToolbarBGColor[3].ToString();

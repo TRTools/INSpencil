@@ -34,10 +34,16 @@ namespace gInk
         Bitmap[] ToolBarOrientationIcons = { gInk.Properties.Resources.toolbar2Left, gInk.Properties.Resources.toolbar2Right,
                                              gInk.Properties.Resources.toolbar2Up, gInk.Properties.Resources.toolbar2Down };
 
+        CheckBox DarkToolbarCb; // INStools Ink
+
         public FormOptions(Root root)
 		{
 			Root = root;
 			InitializeComponent();
+            // INStools Ink: dark toolbar switch, saved as Toolbar_Theme, used at the next start
+            DarkToolbarCb = new CheckBox { Text = "Dark toolbar (after restart)", AutoSize = true, Location = new Point(240, 4) };
+            DarkToolbarCb.CheckedChanged += (s, ev) => ThemeIcons.DarkSetting = DarkToolbarCb.Checked;
+            tabPage1.Controls.Add(DarkToolbarCb);
             int i = PenPanel.Left;
             PenPanel.Left = 0;
             PenPanel.Width += i;
@@ -226,6 +232,7 @@ namespace gInk
             OpenIntoSnapCb.Checked = Root.OpenIntoSnapMode;
             StartFoldedCb.Checked = Root.KeepDockedAtOpen;
             ShowFloatingWinCb.Checked = Root.FormOpacity > 0;
+            DarkToolbarCb.Checked = ThemeIcons.DarkSetting;
             ArrHdAperture.Text = (Root.ArrowAngle * 180.0 / Math.PI).ToString("#0",CultureInfo.InvariantCulture);
             ArrHdLength.Text = (Root.ArrowLen / System.Windows.SystemParameters.PrimaryScreenWidth *100.0).ToString("#0.0000",CultureInfo.InvariantCulture);
             Magnet_TB.Text = (Root.MagneticRadius / System.Windows.SystemParameters.PrimaryScreenWidth * 100.0).ToString("#0.0000", CultureInfo.InvariantCulture);

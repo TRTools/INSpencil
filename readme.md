@@ -32,7 +32,8 @@ Settings are in `%APPDATA%\INStools Ink` when the app is installed in Program Fi
 * New tray and app icons.
 * New toolbar icons (Fluent UI System Icons, filled). The active tool shows a blue tile.
 * Toolbar has rounded corners and a hover state.
-* Dark toolbar option. In `config.ini`, set `Toolbar_Theme = dark`. The default light toolbar colour is now 243,243,243.
+* Dark toolbar option. In **Options**, select **Dark toolbar (after restart)**, then **Save**. The setting is `Toolbar_Theme` in `config.ini`. The default light toolbar colour is now 243,243,243.
+* The floating button is bigger (56 px) and more visible (opacity 90) by default.
 * Settings folder is `%APPDATA%\INStools Ink` (not `%APPDATA%\ppInk`). You can install ppInk and INStools Ink on the same computer.
 * After an upgrade, the app refreshes its resource files in the settings folder. ppInk did this only one time. Your `config.ini`, `pens.ini` and `hotkeys.ini` stay.
 * The solution now builds **Release x64** as a real Release build. Before, it mapped to Debug x64.
