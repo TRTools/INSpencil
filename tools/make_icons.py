@@ -1,5 +1,5 @@
 # Makes src/icon_white.ico, src/icon_red.ico and src/app.ico.
-# Usage: python tools/make_icons.py src   (needs Pillow)
+# Usage: python tools/make_icons.py src/INSpencil   (needs Pillow). Only app.ico is used by INSpencil.
 import sys, os
 from PIL import Image, ImageDraw
 out = sys.argv[1]
