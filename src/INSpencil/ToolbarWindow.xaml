@@ -1,0 +1,111 @@
+<Window x:Class="INSpencil.ToolbarWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="INSpencil"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent"
+        Topmost="True" ShowInTaskbar="False" ShowActivated="False"
+        SizeToContent="WidthAndHeight" ResizeMode="NoResize"
+        FontFamily="Segoe UI" UseLayoutRounding="True">
+
+    <Border x:Name="Shell" Margin="10" Padding="2,4"
+            Background="{DynamicResource ToolbarBrush}"
+            BorderBrush="{DynamicResource BorderBrush}" BorderThickness="1" CornerRadius="10">
+        <Border.Effect>
+            <DropShadowEffect BlurRadius="12" ShadowDepth="2" Opacity="0.25" />
+        </Border.Effect>
+
+        <StackPanel Orientation="Vertical">
+
+            <!-- drag handle -->
+            <Border x:Name="Grip" Height="18" Background="Transparent" Cursor="SizeAll" ToolTip="Drag to move">
+                <Path Data="{StaticResource IcoGrip}" Width="14" Height="14" Stretch="Uniform"
+                      Fill="{DynamicResource SubtleBrush}" RenderTransformOrigin="0.5,0.5">
+                    <Path.RenderTransform>
+                        <RotateTransform Angle="90" />
+                    </Path.RenderTransform>
+                </Path>
+            </Border>
+
+            <!-- tools -->
+            <ToggleButton x:Name="BtnCursor" Style="{StaticResource ToolButton}" ToolTip="Cursor: use your apps, ink stays on screen">
+                <Path Data="{StaticResource IcoCursor}" Style="{StaticResource IconPath}" />
+            </ToggleButton>
+            <ToggleButton x:Name="BtnPen" Style="{StaticResource ToolButton}" ToolTip="Pen">
+                <Path Data="{StaticResource IcoPen}" Style="{StaticResource IconPath}" />
+            </ToggleButton>
+            <ToggleButton x:Name="BtnHighlighter" Style="{StaticResource ToolButton}" ToolTip="Highlighter">
+                <Path Data="{StaticResource IcoHighlighter}" Style="{StaticResource IconPath}" />
+            </ToggleButton>
+            <ToggleButton x:Name="BtnEraser" Style="{StaticResource ToolButton}" ToolTip="Eraser">
+                <Path Data="{StaticResource IcoEraser}" Style="{StaticResource IconPath}" />
+            </ToggleButton>
+            <ToggleButton x:Name="BtnText" Style="{StaticResource ToolButton}" ToolTip="Text: click on the screen and type">
+                <Path Data="{StaticResource IcoText}" Style="{StaticResource IconPath}" />
+            </ToggleButton>
+            <ToggleButton x:Name="BtnShapes" Style="{StaticResource ToolButton}" ToolTip="Shapes">
+                <Path x:Name="ShapeIcon" Data="{StaticResource IcoArrow}" Style="{StaticResource IconPath}" />
+            </ToggleButton>
+
+            <Rectangle Style="{StaticResource BarSeparator}" />
+
+            <!-- colour and size -->
+            <Button x:Name="BtnColor" Style="{StaticResource BarButton}" ToolTip="Colour and size">
+                <Grid Width="22" Height="22">
+                    <Ellipse x:Name="ColorDot" Fill="Red" Stroke="{DynamicResource BorderBrush}" StrokeThickness="1.5" />
+                </Grid>
+            </Button>
+
+            <Rectangle Style="{StaticResource BarSeparator}" />
+
+            <!-- actions -->
+            <Button x:Name="BtnUndo" Style="{StaticResource BarButton}" ToolTip="Undo">
+                <Path Data="{StaticResource IcoUndo}" Style="{StaticResource IconPath}" />
+            </Button>
+            <Button x:Name="BtnRedo" Style="{StaticResource BarButton}" ToolTip="Redo">
+                <Path Data="{StaticResource IcoRedo}" Style="{StaticResource IconPath}" />
+            </Button>
+            <Button x:Name="BtnClear" Style="{StaticResource BarButton}" ToolTip="Clear all ink">
+                <Path Data="{StaticResource IcoClear}" Style="{StaticResource IconPath}" />
+            </Button>
+            <ToggleButton x:Name="BtnBoard" Style="{StaticResource ToolButton}" ToolTip="Whiteboard and blackboard">
+                <Path Data="{StaticResource IcoBoard}" Style="{StaticResource IconPath}" />
+            </ToggleButton>
+            <Button x:Name="BtnMore" Style="{StaticResource BarButton}" ToolTip="Menu">
+                <Path Data="{StaticResource IcoMore}" Style="{StaticResource IconPath}" />
+            </Button>
+
+            <!-- flyouts -->
+            <Popup x:Name="PopShapes" PlacementTarget="{Binding ElementName=BtnShapes}" Placement="Right"
+                   StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                <Border Style="{StaticResource Flyout}">
+                    <StackPanel x:Name="ShapesPanel" Orientation="Horizontal" />
+                </Border>
+            </Popup>
+
+            <Popup x:Name="PopColor" PlacementTarget="{Binding ElementName=BtnColor}" Placement="Right"
+                   StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                <Border Style="{StaticResource Flyout}">
+                    <StackPanel>
+                        <UniformGrid x:Name="SwatchGrid" Columns="4" Margin="2" />
+                        <Rectangle Style="{StaticResource BarSeparator}" />
+                        <StackPanel x:Name="SizePanel" Orientation="Horizontal" HorizontalAlignment="Center" Margin="2" />
+                    </StackPanel>
+                </Border>
+            </Popup>
+
+            <Popup x:Name="PopBoard" PlacementTarget="{Binding ElementName=BtnBoard}" Placement="Right"
+                   StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                <Border Style="{StaticResource Flyout}">
+                    <StackPanel x:Name="BoardPanel" />
+                </Border>
+            </Popup>
+
+            <Popup x:Name="PopMore" PlacementTarget="{Binding ElementName=BtnMore}" Placement="Right"
+                   StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                <Border Style="{StaticResource Flyout}">
+                    <StackPanel x:Name="MorePanel" />
+                </Border>
+            </Popup>
+        </StackPanel>
+    </Border>
+</Window>
