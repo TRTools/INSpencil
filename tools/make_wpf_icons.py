@@ -23,6 +23,7 @@ ICONS = {
     'IcoArrow': 'arrow_up_right_24_regular',
     'IcoRect': 'rectangle_landscape_24_regular',
     'IcoEllipse': 'circle_24_regular',
+    'IcoCloud': 'cloud_24_regular',
     'IcoUndo': 'arrow_undo_24_filled',
     'IcoRedo': 'arrow_redo_24_filled',
     'IcoClear': 'delete_24_filled',

@@ -29,11 +29,11 @@ The toolbar shows these buttons, from the top:
 | Highlighter | Highlight |
 | Eraser | Click or drag over a stroke or a text to remove it |
 | Text | Click on the screen and type. Enter ends the text. Shift + Enter adds a line. Escape cancels. Click a text again to change it |
-| Shapes | Line, arrow, rectangle, ellipse. Hold Shift for 45 degree lines, squares and circles |
+| Shapes | Line, arrow, rectangle, ellipse, revision cloud. Hold Shift for 45 degree lines, squares and circles |
 | Colour dot | 16 colours and 4 sizes for the current tool |
 | Undo, Redo | Undo or redo the last change |
 | Clear | Remove all ink. Undo brings it back |
-| Board | Whiteboard or blackboard behind the ink |
+| Board | Whiteboard or blackboard behind the ink. Going back to the cursor turns the board off |
 | Menu (...) | Hide ink, screenshot, ghost mode, highlight cursor, dark theme, settings, exit |
 
 The tray icon has the same main commands. Double click the tray icon to show the toolbar again after ghost mode.
@@ -41,6 +41,8 @@ The tray icon has the same main commands. Double click the tray icon to show the
 ## Hotkeys
 
 The hotkeys work at all times, also while you use other apps. Press the key of the active tool again to go back to the cursor.
+
+To stop drawing at any time: press Escape, right click, or use **Stop drawing** in the tray menu.
 
 | Key | Action |
 |---|---|
@@ -53,6 +55,7 @@ The hotkeys work at all times, also while you use other apps. Press the key of t
 | Ctrl + Alt + 7 | Arrow |
 | Ctrl + Alt + 8 | Rectangle |
 | Ctrl + Alt + 9 | Ellipse |
+| Ctrl + Alt + 0 | Revision cloud |
 | Ctrl + Alt + Z | Undo |
 | Ctrl + Alt + Y | Redo |
 | Ctrl + Alt + C | Clear all ink |

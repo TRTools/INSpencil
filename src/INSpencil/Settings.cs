@@ -50,6 +50,7 @@ namespace INSpencil
             { "Arrow", "Ctrl+Alt+7" },
             { "Rectangle", "Ctrl+Alt+8" },
             { "Ellipse", "Ctrl+Alt+9" },
+            { "Cloud", "Ctrl+Alt+0" },
             { "Undo", "Ctrl+Alt+Z" },
             { "Redo", "Ctrl+Alt+Y" },
             { "Clear", "Ctrl+Alt+C" },

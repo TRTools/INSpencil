@@ -15,8 +15,8 @@ namespace INSpencil
     {
         readonly Session session;
         IntPtr hwnd;
-        readonly ToggleButton[] shapeButtons = new ToggleButton[4];
-        static readonly Tool[] ShapeTools = { Tool.Line, Tool.Arrow, Tool.Rectangle, Tool.Ellipse };
+        readonly ToggleButton[] shapeButtons = new ToggleButton[5];
+        static readonly Tool[] ShapeTools = { Tool.Line, Tool.Arrow, Tool.Rectangle, Tool.Ellipse, Tool.Cloud };
 
         public ToolbarWindow(Session s)
         {
@@ -151,7 +151,7 @@ namespace INSpencil
         void BuildShapesFlyout()
         {
             ShapesPanel.Children.Clear();
-            string[] names = { "Line", "Arrow", "Rectangle", "Ellipse" };
+            string[] names = { "Line", "Arrow", "Rectangle", "Ellipse", "Cloud" };
             for (int i = 0; i < ShapeTools.Length; i++)
             {
                 Tool t = ShapeTools[i];
@@ -175,6 +175,7 @@ namespace INSpencil
                 case Tool.Line: return "IcoLine";
                 case Tool.Rectangle: return "IcoRect";
                 case Tool.Ellipse: return "IcoEllipse";
+                case Tool.Cloud: return "IcoCloud";
                 default: return "IcoArrow";
             }
         }

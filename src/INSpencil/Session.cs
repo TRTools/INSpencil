@@ -9,7 +9,7 @@ using WF = System.Windows.Forms;
 
 namespace INSpencil
 {
-    public enum Tool { Cursor, Pen, Highlighter, Eraser, Text, Line, Arrow, Rectangle, Ellipse }
+    public enum Tool { Cursor, Pen, Highlighter, Eraser, Text, Line, Arrow, Rectangle, Ellipse, Cloud }
 
     public enum Board { None, White, Black }
 
@@ -65,7 +65,7 @@ namespace INSpencil
 
         public static bool IsShape(Tool t)
         {
-            return t == Tool.Line || t == Tool.Arrow || t == Tool.Rectangle || t == Tool.Ellipse;
+            return t == Tool.Line || t == Tool.Arrow || t == Tool.Rectangle || t == Tool.Ellipse || t == Tool.Cloud;
         }
 
         public static bool IsDrawing(Tool t)
@@ -189,6 +189,13 @@ namespace INSpencil
             Tool = t;
             if (IsShape(t))
                 S.Shape = t.ToString();
+            if (t == Tool.Cursor && Board != Board.None)
+            {
+                // a solid board would hide your apps while your clicks go to them
+                Board = Board.None;
+                foreach (Overlay o in Overlays)
+                    o.ApplyBoard();
+            }
             if (IsDrawing(t) && InkHidden)
                 SetInkHidden(false);
             foreach (Overlay o in Overlays)
@@ -311,6 +318,11 @@ namespace INSpencil
             Board = (Board == b) ? Board.None : b;
             foreach (Overlay o in Overlays)
                 o.ApplyBoard();
+            if (Board != Board.None && Tool == Tool.Cursor)
+            {
+                SetTool(Tool.Pen);
+                return;
+            }
             RaiseUi();
             RaiseChanged();
         }

@@ -343,16 +343,59 @@ namespace INSpencil
                         sc.Add(Poly(da, pts));
                     }
                     break;
+                case Tool.Cloud:
+                    {
+                        double x0 = Math.Min(a.X, b.X), x1 = Math.Max(a.X, b.X), y0 = Math.Min(a.Y, b.Y), y1 = Math.Max(a.Y, b.Y);
+                        if (x1 - x0 < 2 || y1 - y0 < 2)
+                            return null;
+                        sc.Add(Poly(da, CloudPoints(x0, y0, x1, y1, Math.Max(24, da.Width * 8))));
+                    }
+                    break;
                 default:
                     return null;
             }
             return sc;
         }
 
+        /// <summary>Revision cloud: outward circular scallops along the edges of a rectangle (Revit style).</summary>
+        static Point[] CloudPoints(double x0, double y0, double x1, double y1, double scallop)
+        {
+            var corners = new[] { new Point(x0, y0), new Point(x1, y0), new Point(x1, y1), new Point(x0, y1) };
+            var pts = new List<Point>();
+            const int steps = 12;        // points per scallop
+            const double sagitta = 0.32; // arc height as a part of the chord
+            for (int e = 0; e < 4; e++)
+            {
+                Point p0 = corners[e], p1 = corners[(e + 1) % 4];
+                Vector edge = p1 - p0;
+                double len = edge.Length;
+                int n = Math.Max(1, (int)Math.Round(len / scallop));
+                Vector u = edge / len;
+                Vector nrm = new Vector(u.Y, -u.X);   // clockwise on screen: this side is outside
+                double chord = len / n;
+                double h = chord * sagitta;
+                double r = (chord * chord / 4 + h * h) / (2 * h);
+                double half = Math.Asin(Math.Min(1.0, chord / 2 / r));
+                for (int i = 0; i < n; i++)
+                {
+                    Point mid = p0 + u * (chord * (i + 0.5));
+                    Point c = mid - nrm * (r - h);
+                    for (int k = 0; k <= steps; k++)
+                    {
+                        if (k == 0 && pts.Count > 0)
+                            continue;   // no double points at the joints
+                        double f = -half + 2 * half * k / steps;
+                        pts.Add(c + r * (nrm * Math.Cos(f) + u * Math.Sin(f)));
+                    }
+                }
+            }
+            return pts.ToArray();
+        }
+
         static Point Constrain(Tool t, Point a, Point b)
         {
             Vector v = b - a;
-            if (t == Tool.Rectangle || t == Tool.Ellipse)
+            if (t == Tool.Rectangle || t == Tool.Ellipse || t == Tool.Cloud)
             {
                 double d = Math.Max(Math.Abs(v.X), Math.Abs(v.Y));
                 return new Point(a.X + Math.Sign(v.X) * d, a.Y + Math.Sign(v.Y) * d);
