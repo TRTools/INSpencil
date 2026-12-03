@@ -26,6 +26,32 @@ For Intune deployment, see [docs/INTUNE.md](docs/INTUNE.md).
 
 Settings are in `%APPDATA%\INStools Ink` when the app is installed in Program Files.
 
+## Quick keys (work everywhere)
+
+These keys work at all times, also while you use the desktop in Pointer mode. A pen key starts drawing if INStools Ink is not active.
+
+| Key | Action |
+|---|---|
+| Ctrl + Alt + G | Start or stop drawing |
+| Ctrl + Alt + 1 to 5 | Pen 1 to 5 (the first five enabled pens) |
+| Ctrl + Alt + P | Pointer (use the desktop, ink stays on screen) |
+| Ctrl + Alt + E | Eraser |
+| Ctrl + Alt + Z | Undo |
+| Ctrl + Alt + C | Clear all ink |
+| Ctrl + Alt + V | Hide or show the ink |
+| Ctrl + Alt + H | Hide or show the toolbar (ghost mode) |
+| Ctrl + Alt + L | Highlight the cursor |
+
+While you draw, the single letter keys also work: E eraser, R rectangle, O oval, L line, A arrow, T text, Ctrl + Z undo, Escape to stop. See **Options > Hotkeys**.
+
+To change a quick key, edit the `QuickKey_` lines in `hotkeys.ini`. Set a key to `None` to turn it off. If another app already uses a key, INStools Ink skips it.
+
+Note: on keyboard layouts that use AltGr (Ctrl + Alt) to type characters, such as Canadian Multilingual, some quick keys can block those characters. Change or turn off those keys.
+
+**Ghost mode** hides the toolbar completely. Each drawing session starts with the toolbar visible.
+
+**Highlighted cursor** shows a yellow circle around the mouse pointer. Colour and size are `Cursor_Highlight_Color` and `Cursor_Highlight_Size` in `config.ini`. You can also turn it on from the tray menu.
+
 ## Changes from ppInk
 
 * New name: INStools Ink. The exe is `INStoolsInk.exe`.
@@ -34,6 +60,8 @@ Settings are in `%APPDATA%\INStools Ink` when the app is installed in Program Fi
 * Toolbar has rounded corners and a hover state.
 * Dark toolbar option. In **Options**, select **Dark toolbar (after restart)**, then **Save**. The setting is `Toolbar_Theme` in `config.ini`. The default light toolbar colour is now 243,243,243.
 * The floating button is bigger (56 px) and more visible (opacity 90) by default.
+* Epic Pen style: quick keys that work in Pointer mode, ghost mode and highlighted cursor (`src/QuickKeys.cs`).
+* Compact default toolbar: 5 pens on one row (dark grey, red, blue, green, yellow highlighter). No Pan, Zoom or Load/Save buttons. Enable them again in Options.
 * Settings folder is `%APPDATA%\INStools Ink` (not `%APPDATA%\ppInk`). You can install ppInk and INStools Ink on the same computer.
 * After an upgrade, the app refreshes its resource files in the settings folder. ppInk did this only one time. Your `config.ini`, `pens.ini` and `hotkeys.ini` stay.
 * The solution now builds **Release x64** as a real Release build. Before, it mapped to Debug x64.

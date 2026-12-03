@@ -101,6 +101,11 @@ namespace gInk
 
 		public void timer1_Tick(object sender, EventArgs e)
 		{
+			if (QuickKeys.Ghost)    // INStools Ink: no toolbar clicks in ghost mode
+			{
+				this.Left = -32000;
+				return;
+			}
 			if (true||this.Visible)  // we force resizing weither visible or not in order to have the good size during alt+tab
 			{
 				this.Left = FC.gpButtons.Left + FC.Left;

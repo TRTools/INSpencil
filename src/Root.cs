@@ -107,6 +107,8 @@ namespace gInk
                 //Keys key = (Keys)(((int)m.LParam >> 16) & 0xFFFF);                  // The key of the hotkey that was pressed.
                 //int modifier = (int)m.LParam & 0xFFFF;       // The modifier of the hotkey that was pressed.
                 int id = (m.Msg == 0x0312)?m.WParam.ToInt32():0;                                        // The id of the hotkey that was pressed.
+                if (m.Msg == 0x0312 && QuickKeys.Handle(id))    // INStools Ink quick keys
+                    return true;
                 if(id ==1)      // Hotkey_CreateIndex;
                 {
                     Root?.FormCollection?.AddM3UEntry(null);
@@ -527,7 +529,7 @@ namespace gInk
 
 			trayMenu = new ContextMenu();
 			trayMenu.MenuItems.Add(Local.MenuEntryAbout + "...", OnAbout);
-			trayMenu.MenuItems.Add(Local.MenuEntryOptions + "...", OnOptions);
+			trayMenu.MenuItems.Add(Local.MenuEntryOptions + "...", OnOptions); QuickKeys.AddTrayItems(trayMenu);   // INStools Ink
 			trayMenu.MenuItems.Add("-");
 			trayMenu.MenuItems.Add(Local.MenuEntryExit, OnExit);
 
@@ -538,6 +540,7 @@ namespace gInk
             ReadOptions(Program.RunningFolder + "pensdef.ini");
             ReadOptions(Program.RunningFolder + "pens.ini");
 			ReadOptions(Program.RunningFolder + "hotkeys.ini");
+            QuickKeys.Load(this);   // INStools Ink
             Hotkey_SnapClose.Parse("Escape");
 
             if (TagFont=="")     // if no options, we apply text parameters
@@ -649,6 +652,7 @@ namespace gInk
             FormCollection.Initialize();
             FormButtonHitter.Initialize();
             FormDisplay.Initialize();
+            QuickKeys.SetGhost(false);   // INStools Ink: each session starts with the toolbar visible
 
             Docked = KeepDockedAtOpen;//false;
             PointerMode = false; // we have to reset pointer mode when starting drawing;
@@ -2751,12 +2755,14 @@ namespace gInk
                 //if (modifier != 0)
                     RegisterHotKey(IntPtr.Zero, 1, modifier, Hotkey_CreateIndex.Key);
             }
+            QuickKeys.Register();   // INStools Ink
         }
 
         public void UnsetHotkey()
 		{
             try {  UnregisterHotKey(IntPtr.Zero, 0); } catch { }
             try { UnregisterHotKey(IntPtr.Zero, 1); } catch { }
+            QuickKeys.Unregister();   // INStools Ink
         }
 
         public void ChangeLanguage(string filename)
@@ -2765,7 +2771,7 @@ namespace gInk
 
 			trayMenu.MenuItems.Clear();
 			trayMenu.MenuItems.Add(Local.MenuEntryAbout + "...", OnAbout);
-			trayMenu.MenuItems.Add(Local.MenuEntryOptions + "...", OnOptions);
+			trayMenu.MenuItems.Add(Local.MenuEntryOptions + "...", OnOptions); QuickKeys.AddTrayItems(trayMenu);   // INStools Ink
 			trayMenu.MenuItems.Add("-");
 			trayMenu.MenuItems.Add(Local.MenuEntryExit, OnExit);
 		}

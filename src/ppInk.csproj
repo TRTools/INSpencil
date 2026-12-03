@@ -123,6 +123,7 @@
     </Compile>
     <Compile Include="TinyJson.cs" />
     <Compile Include="ThemeIcons.cs" />
+    <Compile Include="QuickKeys.cs" />
     <Compile Include="Properties\Resources.Designer.cs">
       <AutoGen>True</AutoGen>
       <DesignTime>True</DesignTime>

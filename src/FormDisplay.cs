@@ -314,6 +314,8 @@ namespace gInk
             g.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceCopy;
             g.FillRectangle(TransparentBrush, left, top, drawwidth, height);
             g.CompositingMode = System.Drawing.Drawing2D.CompositingMode.SourceOver;
+            if (QuickKeys.Ghost)    // INStools Ink: ghost mode, the toolbar area stays clear
+                return;
             //gCanvus.DrawImage(gpButtonsImage, new Rectangle(left, top, drawwidth, height), 0, 0, drawwidth, height, GraphicsUnit.Pixel,iaToolBarTransparency);
             Size s = Root.FormCollection.VisibleToolbar;
             if (Root.ToolbarOrientation == Orientation.toLeft || Root.ToolbarOrientation == Orientation.toUp)
