@@ -46,11 +46,36 @@ namespace INSpencil
             }
         }
 
+        const int EscapeId = 999;
+        bool escapeOn;
+
+        /// <summary>While a drawing tool is active, Escape is a global hotkey that returns to the cursor.</summary>
+        public void SetEscape(bool on)
+        {
+            if (on == escapeOn)
+                return;
+            if (on)
+            {
+                if (Native.RegisterHotKey(source.Handle, EscapeId, Native.MOD_NOREPEAT, 0x1B))
+                {
+                    ids[EscapeId] = "Escape";
+                    escapeOn = true;
+                }
+            }
+            else
+            {
+                Native.UnregisterHotKey(source.Handle, EscapeId);
+                ids.Remove(EscapeId);
+                escapeOn = false;
+            }
+        }
+
         public void UnregisterAll()
         {
             foreach (int id in ids.Keys)
                 Native.UnregisterHotKey(source.Handle, id);
             ids.Clear();
+            escapeOn = false;
         }
 
         IntPtr WndProc(IntPtr hwnd, int msg, IntPtr wParam, IntPtr lParam, ref bool handled)

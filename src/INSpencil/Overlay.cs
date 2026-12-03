@@ -80,11 +80,26 @@ namespace INSpencil
             Ink.PreviewMouseLeftButtonDown += OnMouseDown;
             Ink.PreviewMouseMove += OnMouseMove;
             Ink.PreviewMouseLeftButtonUp += OnMouseUp;
+            // safety: a right click always returns to the cursor
+            Ink.PreviewMouseRightButtonDown += (o, e) =>
+            {
+                e.Handled = true;
+                if (editor != null)
+                    CommitText();
+                session.SetTool(Tool.Cursor);
+            };
 
             SourceInitialized += (o, e) =>
             {
                 hwnd = new WindowInteropHelper(this).Handle;
                 Native.SetExFlag(hwnd, Native.WS_EX_TOOLWINDOW | Native.WS_EX_NOACTIVATE, true);
+                // WPF resizes the window itself after a DPI change; put it back on its monitor
+                HwndSource.FromHwnd(hwnd)?.AddHook((IntPtr h, int msg, IntPtr w, IntPtr l, ref bool handled) =>
+                {
+                    if (msg == 0x02E0)   // WM_DPICHANGED
+                        Dispatcher.BeginInvoke(new Action(() => PlaceOnScreen(screen)));
+                    return IntPtr.Zero;
+                });
                 PlaceOnScreen(screen);
                 ApplyTool();
             };
@@ -510,7 +525,9 @@ namespace INSpencil
             session.Record(new ElementUndo(this, block, null));
         }
 
-        void CancelText()
+        public bool IsEditingText { get { return editor != null; } }
+
+        public void CancelText()
         {
             if (editor == null)
                 return;

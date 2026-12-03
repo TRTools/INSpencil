@@ -28,6 +28,8 @@ namespace INSpencil
             toolbarItem = new WF.ToolStripMenuItem("Show toolbar", null, (o, e) => session.SetGhost(!session.Ghost));
             haloItem = new WF.ToolStripMenuItem("Highlight cursor", null, (o, e) => session.SetCursorHighlight(!session.S.CursorHighlight));
             darkItem = new WF.ToolStripMenuItem("Dark theme", null, (o, e) => session.SetDark(!session.S.Dark));
+            menu.Items.Add(new WF.ToolStripMenuItem("Stop drawing (Esc)", null, (o, e) => session.SetTool(Tool.Cursor)));
+            menu.Items.Add(new WF.ToolStripSeparator());
             menu.Items.Add(toolbarItem);
             menu.Items.Add(new WF.ToolStripMenuItem("Clear all ink", null, (o, e) => session.Clear()));
             menu.Items.Add(new WF.ToolStripMenuItem("Screenshot", null, (o, e) => Screenshot.Take(session)));

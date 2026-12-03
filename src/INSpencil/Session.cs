@@ -4,6 +4,7 @@ using System.Windows;
 using System.Windows.Ink;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Threading;
 using WF = System.Windows.Forms;
 
 namespace INSpencil
@@ -25,6 +26,8 @@ namespace INSpencil
         public readonly List<Overlay> Overlays = new List<Overlay>();
         public ToolbarWindow Toolbar;
         public TrayIcon Tray;
+        public HotkeyManager Hotkeys;
+        readonly DispatcherTimer watchdog;
         CursorHalo halo;
 
         public Tool Tool { get; private set; } = Tool.Cursor;
@@ -55,6 +58,9 @@ namespace INSpencil
         public Session(Settings settings)
         {
             S = settings;
+            // While drawing, keep the toolbar above the drawing layer so you can always reach it
+            watchdog = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(300) };
+            watchdog.Tick += (o, e) => RaiseUi();
         }
 
         public static bool IsShape(Tool t)
@@ -187,8 +193,29 @@ namespace INSpencil
                 SetInkHidden(false);
             foreach (Overlay o in Overlays)
                 o.ApplyTool();
+            UpdateSafety();
             RaiseUi();
             RaiseChanged();
+        }
+
+        /// <summary>Escape hotkey and toolbar watchdog are on only while a drawing tool is active.</summary>
+        void UpdateSafety()
+        {
+            bool drawing = IsDrawing(Tool);
+            Hotkeys?.SetEscape(drawing);
+            if (drawing) watchdog.Start(); else watchdog.Stop();
+        }
+
+        /// <summary>Escape: cancel the text you type, else go back to the cursor.</summary>
+        public void Escape()
+        {
+            foreach (Overlay o in Overlays)
+                if (o.IsEditingText)
+                {
+                    o.CancelText();
+                    return;
+                }
+            SetTool(Tool.Cursor);
         }
 
         public void SetColor(Color c)
@@ -201,6 +228,7 @@ namespace INSpencil
                 Tool = Tool.Pen;
             foreach (Overlay o in Overlays)
                 o.ApplyTool();
+            UpdateSafety();
             S.Save();
             RaiseUi();
             RaiseChanged();
@@ -218,6 +246,7 @@ namespace INSpencil
                 Tool = Tool.Pen;
             foreach (Overlay o in Overlays)
                 o.ApplyTool();
+            UpdateSafety();
             S.Save();
             RaiseUi();
             RaiseChanged();
@@ -368,6 +397,7 @@ namespace INSpencil
             }
             switch (action)
             {
+                case "Escape": Escape(); break;
                 case "Undo": Undo(); break;
                 case "Redo": Redo(); break;
                 case "Clear": Clear(); break;

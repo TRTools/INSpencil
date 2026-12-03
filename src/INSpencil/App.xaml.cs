@@ -43,6 +43,7 @@ namespace INSpencil
 
             hotkeys = new HotkeyManager(session.RunAction);
             hotkeys.Register(settings.Hotkeys);
+            session.Hotkeys = hotkeys;
             if (hotkeys.Failed.Count > 0)
                 tray.Balloon("These hotkeys are used by another app: " + string.Join(", ", hotkeys.Failed));
 
