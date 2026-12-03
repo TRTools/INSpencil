@@ -67,6 +67,9 @@
             <Button x:Name="BtnClear" Style="{StaticResource BarButton}" ToolTip="Clear all ink">
                 <Path Data="{StaticResource IcoClear}" Style="{StaticResource IconPath}" />
             </Button>
+            <Button x:Name="BtnSnap" Style="{StaticResource BarButton}" ToolTip="Screenshot">
+                <Path Data="{StaticResource IcoCamera}" Style="{StaticResource IconPath}" />
+            </Button>
             <ToggleButton x:Name="BtnBoard" Style="{StaticResource ToolButton}" ToolTip="Whiteboard and blackboard">
                 <Path Data="{StaticResource IcoBoard}" Style="{StaticResource IconPath}" />
             </ToggleButton>

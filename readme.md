@@ -33,6 +33,7 @@ The toolbar shows these buttons, from the top:
 | Colour dot | 16 colours and 4 sizes for the current tool |
 | Undo, Redo | Undo or redo the last change |
 | Clear | Remove all ink. Undo brings it back |
+| Camera | Screenshot of all screens with the ink. Saved to your Desktop and copied to the clipboard |
 | Board | Whiteboard or blackboard behind the ink. Going back to the cursor turns the board off |
 | Menu (...) | Hide ink, screenshot, ghost mode, highlight cursor, dark theme, settings, exit |
 
@@ -64,7 +65,7 @@ To stop drawing at any time: press Escape, right click, or use **Stop drawing** 
 | Ctrl + Alt + L | Highlight the cursor |
 | Ctrl + Alt + W | Whiteboard |
 | Ctrl + Alt + B | Blackboard |
-| Ctrl + Alt + S | Screenshot (clipboard and Pictures\INSpencil) |
+| Ctrl + Alt + S | Screenshot (Desktop and clipboard) |
 
 To change a hotkey, open **Menu > Hotkeys and settings**, edit the `[Hotkeys]` section, save, then restart INSpencil. Use `None` to turn a hotkey off. If another app already uses a key, INSpencil tells you at start and skips that key.
 
@@ -72,7 +73,7 @@ On keyboard layouts that use AltGr (Ctrl + Alt) to type characters, such as Cana
 
 ## Settings
 
-Settings are in `%APPDATA%\INSpencil\settings.ini`: toolbar position, theme, colours, sizes, cursor highlight and hotkeys. Errors go to `error.log` in the same folder.
+Settings are in `%APPDATA%\INSpencil\settings.ini`: toolbar position, theme, colours, sizes, screenshot folder (`[Screenshot] Folder`, empty = Desktop), cursor highlight and hotkeys. Errors go to `error.log` in the same folder.
 
 ## Build
 

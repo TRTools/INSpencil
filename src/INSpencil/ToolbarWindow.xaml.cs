@@ -46,6 +46,7 @@ namespace INSpencil
             BtnUndo.Click += (o, e) => session.Undo();
             BtnRedo.Click += (o, e) => session.Redo();
             BtnClear.Click += (o, e) => session.Clear();
+            BtnSnap.Click += (o, e) => { ClosePopups(); Screenshot.Take(session); };
             BtnBoard.Click += (o, e) => { BuildBoardFlyout(); Refresh(); Open(PopBoard); };
             BtnMore.Click += (o, e) => { BuildMoreFlyout(); Open(PopMore); };
 
@@ -78,6 +79,7 @@ namespace INSpencil
             Tip(BtnUndo, "Undo", "Undo");
             Tip(BtnRedo, "Redo", "Redo");
             Tip(BtnClear, "Clear all ink", "Clear");
+            Tip(BtnSnap, "Screenshot: saved to the Desktop and copied to the clipboard", "Screenshot");
             Tip(BtnBoard, "Whiteboard and blackboard", null);
             Tip(BtnMore, "Menu", null);
         }

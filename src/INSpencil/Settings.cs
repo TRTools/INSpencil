@@ -33,6 +33,9 @@ namespace INSpencil
         public int TextSize = 24;
         public string Shape = "Arrow";
 
+        // [Screenshot] empty = Desktop
+        public string ScreenshotFolder = "";
+
         // [CursorHighlight]
         public bool CursorHighlight;
         public Color HaloColor = Color.FromRgb(0xFF, 0xC8, 0x00);
@@ -126,6 +129,9 @@ namespace INSpencil
                     else if (k == "textsize") TextSize = ParseInt(val, TextSize, 8, 200);
                     else if (k == "shape") Shape = val;
                     break;
+                case "screenshot":
+                    if (k == "folder") ScreenshotFolder = val;
+                    break;
                 case "cursorhighlight":
                     if (k == "enabled") CursorHighlight = val.Equals("true", StringComparison.OrdinalIgnoreCase);
                     else if (k == "color") HaloColor = ParseColor(val, HaloColor);
@@ -157,6 +163,10 @@ namespace INSpencil
             sb.AppendLine("HighlighterSize = " + HighlighterSize);
             sb.AppendLine("TextSize = " + TextSize);
             sb.AppendLine("Shape = " + Shape);
+            sb.AppendLine();
+            sb.AppendLine("[Screenshot]");
+            sb.AppendLine("# Folder for screenshots. Empty = your Desktop.");
+            sb.AppendLine("Folder = " + ScreenshotFolder);
             sb.AppendLine();
             sb.AppendLine("[CursorHighlight]");
             sb.AppendLine("Enabled = " + (CursorHighlight ? "True" : "False"));

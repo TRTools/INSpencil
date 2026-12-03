@@ -36,7 +36,7 @@ namespace INSpencil
             menu.Items.Add(new WF.ToolStripSeparator());
             menu.Items.Add(haloItem);
             menu.Items.Add(darkItem);
-            menu.Items.Add(new WF.ToolStripMenuItem("Open screenshots folder", null, (o, e) => Screenshot.OpenFolder()));
+            menu.Items.Add(new WF.ToolStripMenuItem("Open screenshots folder", null, (o, e) => Screenshot.OpenFolder(session.S)));
             menu.Items.Add(new WF.ToolStripSeparator());
             menu.Items.Add(new WF.ToolStripMenuItem("Exit INSpencil", null, (o, e) => session.Exit()));
             menu.Opening += (o, e) =>
