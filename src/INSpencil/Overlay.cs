@@ -7,6 +7,7 @@ using System.Windows.Ink;
 using System.Windows.Input;
 using System.Windows.Interop;
 using System.Windows.Media;
+using System.Windows.Media.Animation;
 using System.Windows.Shapes;
 using WF = System.Windows.Forms;
 
@@ -28,6 +29,7 @@ namespace INSpencil
 
         public readonly InkCanvas Ink;
         readonly Rectangle boardRect;
+        readonly Rectangle flashRect;
 
         // shapes
         bool shaping;
@@ -72,8 +74,10 @@ namespace INSpencil
                 UseCustomCursor = true,
                 Cursor = Cursors.Arrow,
             };
+            flashRect = new Rectangle { Fill = Brushes.White, Opacity = 0, IsHitTestVisible = false };
             grid.Children.Add(boardRect);
             grid.Children.Add(Ink);
+            grid.Children.Add(flashRect);
             Content = grid;
 
             Ink.Strokes.StrokesChanged += OnStrokesChanged;
@@ -172,6 +176,13 @@ namespace INSpencil
                 case Board.Black: boardRect.Fill = BlackBoardBrush; break;
                 default: boardRect.Fill = null; break;
             }
+        }
+
+        /// <summary>Short white flash: the screenshot was taken.</summary>
+        public void Flash()
+        {
+            var a = new DoubleAnimation(0.55, 0, TimeSpan.FromMilliseconds(350)) { EasingFunction = new QuadraticEase() };
+            flashRect.BeginAnimation(OpacityProperty, a);
         }
 
         public void ApplyInkHidden()

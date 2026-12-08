@@ -71,7 +71,7 @@ namespace INSpencil
             base.OnExit(e);
         }
 
-        static void Log(Exception ex)
+        public static void Log(Exception ex)
         {
             try
             {
