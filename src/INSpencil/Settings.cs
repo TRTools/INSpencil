@@ -35,6 +35,7 @@ namespace INSpencil
 
         // [Screenshot] empty = Desktop
         public string ScreenshotFolder = "";
+        public bool ScreenshotAllMonitors;
 
         // [CursorHighlight]
         public bool CursorHighlight;
@@ -131,6 +132,7 @@ namespace INSpencil
                     break;
                 case "screenshot":
                     if (k == "folder") ScreenshotFolder = val;
+                    else if (k == "area") ScreenshotAllMonitors = val.Equals("all", StringComparison.OrdinalIgnoreCase);
                     break;
                 case "cursorhighlight":
                     if (k == "enabled") CursorHighlight = val.Equals("true", StringComparison.OrdinalIgnoreCase);
@@ -167,6 +169,8 @@ namespace INSpencil
             sb.AppendLine("[Screenshot]");
             sb.AppendLine("# Folder for screenshots. Empty = your Desktop.");
             sb.AppendLine("Folder = " + ScreenshotFolder);
+            sb.AppendLine("# Monitor = only the monitor with the mouse pointer. All = all monitors.");
+            sb.AppendLine("Area = " + (ScreenshotAllMonitors ? "All" : "Monitor"));
             sb.AppendLine();
             sb.AppendLine("[CursorHighlight]");
             sb.AppendLine("Enabled = " + (CursorHighlight ? "True" : "False"));

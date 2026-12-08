@@ -57,7 +57,10 @@ namespace INSpencil
                 await Task.Delay(250);   // let the toolbar disappear from the screen
 
                 step = "capture";
-                SD.Rectangle vs = WF.SystemInformation.VirtualScreen;
+                // the monitor with the mouse pointer (the toolbar monitor when you click the camera button)
+                SD.Rectangle vs = session.S.ScreenshotAllMonitors
+                    ? WF.SystemInformation.VirtualScreen
+                    : WF.Screen.FromPoint(WF.Cursor.Position).Bounds;
                 using (SD.Bitmap bmp = Capture(vs))
                 {
                     step = "save";
