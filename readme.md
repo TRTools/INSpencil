@@ -33,7 +33,7 @@ The toolbar shows these buttons, from the top:
 | Colour dot | 16 colours and 4 sizes for the current tool |
 | Undo, Redo | Undo or redo the last change |
 | Clear | Remove all ink. Undo brings it back |
-| Camera | Screenshot of the monitor with the mouse pointer, with the ink. Saved to your Desktop and copied to the clipboard |
+| Camera | Screenshot with the ink: **Full screen** (the monitor with the mouse pointer) or **Select area** (drag a rectangle; Escape or right click cancels). Saved to your Desktop and copied to the clipboard |
 | Board | Whiteboard or blackboard behind the ink. Going back to the cursor turns the board off |
 | Menu (...) | Hide ink, screenshot, ghost mode, highlight cursor, dark theme, settings, exit |
 
@@ -65,7 +65,8 @@ To stop drawing at any time: press Escape, right click, or use **Stop drawing** 
 | Ctrl + Alt + L | Highlight the cursor |
 | Ctrl + Alt + W | Whiteboard |
 | Ctrl + Alt + B | Blackboard |
-| Ctrl + Alt + S | Screenshot (Desktop and clipboard) |
+| Ctrl + Alt + S | Screenshot, full screen (Desktop and clipboard) |
+| Ctrl + Alt + R | Screenshot, select area (Desktop and clipboard) |
 
 To change a hotkey, open **Menu > Hotkeys and settings**, edit the `[Hotkeys]` section, save, then restart INSpencil. Use `None` to turn a hotkey off. If another app already uses a key, INSpencil tells you at start and skips that key.
 

@@ -216,6 +216,8 @@ namespace INSpencil
         /// <summary>Escape: cancel the text you type, else go back to the cursor.</summary>
         public void Escape()
         {
+            if (Screenshot.CancelActive())
+                return;
             foreach (Overlay o in Overlays)
                 if (o.IsEditingText)
                 {
@@ -419,6 +421,7 @@ namespace INSpencil
                 case "Whiteboard": SetBoard(Board.White); break;
                 case "Blackboard": SetBoard(Board.Black); break;
                 case "Screenshot": Screenshot.Take(this); break;
+                case "ScreenshotArea": Screenshot.TakeArea(this); break;
             }
         }
 

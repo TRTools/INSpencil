@@ -64,6 +64,7 @@ namespace INSpencil
             { "Whiteboard", "Ctrl+Alt+W" },
             { "Blackboard", "Ctrl+Alt+B" },
             { "Screenshot", "Ctrl+Alt+S" },
+            { "ScreenshotArea", "Ctrl+Alt+R" },
         };
 
         public readonly List<KeyValuePair<string, string>> Hotkeys = new List<KeyValuePair<string, string>>();

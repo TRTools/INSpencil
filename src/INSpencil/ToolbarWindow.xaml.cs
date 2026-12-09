@@ -46,7 +46,7 @@ namespace INSpencil
             BtnUndo.Click += (o, e) => session.Undo();
             BtnRedo.Click += (o, e) => session.Redo();
             BtnClear.Click += (o, e) => session.Clear();
-            BtnSnap.Click += (o, e) => { ClosePopups(); Screenshot.Take(session); };
+            BtnSnap.Click += (o, e) => { BuildSnapFlyout(); Open(PopSnap); };
             BtnBoard.Click += (o, e) => { BuildBoardFlyout(); Refresh(); Open(PopBoard); };
             BtnMore.Click += (o, e) => { BuildMoreFlyout(); Open(PopMore); };
 
@@ -79,7 +79,7 @@ namespace INSpencil
             Tip(BtnUndo, "Undo", "Undo");
             Tip(BtnRedo, "Redo", "Redo");
             Tip(BtnClear, "Clear all ink", "Clear");
-            Tip(BtnSnap, "Screenshot: saved to the Desktop and copied to the clipboard", "Screenshot");
+            Tip(BtnSnap, "Screenshot: full screen or select an area. Saved to the Desktop and copied to the clipboard", null);
             Tip(BtnBoard, "Whiteboard and blackboard", null);
             Tip(BtnMore, "Menu", null);
         }
@@ -123,6 +123,7 @@ namespace INSpencil
             PopColor.IsOpen = false;
             PopBoard.IsOpen = false;
             PopMore.IsOpen = false;
+            PopSnap.IsOpen = false;
         }
 
         void Open(Popup p)
@@ -240,6 +241,14 @@ namespace INSpencil
             }
         }
 
+        // ----------------------------------------------------------- screenshot
+        void BuildSnapFlyout()
+        {
+            SnapPanel.Children.Clear();
+            SnapPanel.Children.Add(MenuRow("Full screen", "Screenshot", false, () => { ClosePopups(); Screenshot.Take(session); }));
+            SnapPanel.Children.Add(MenuRow("Select area", "ScreenshotArea", false, () => { ClosePopups(); Screenshot.TakeArea(session); }));
+        }
+
         // ---------------------------------------------------------------- board
         void BuildBoardFlyout()
         {
@@ -253,7 +262,8 @@ namespace INSpencil
         {
             MorePanel.Children.Clear();
             MorePanel.Children.Add(MenuRow("Hide ink", "HideInk", session.InkHidden, () => { session.SetInkHidden(!session.InkHidden); ClosePopups(); }));
-            MorePanel.Children.Add(MenuRow("Screenshot", "Screenshot", false, () => { ClosePopups(); Screenshot.Take(session); }));
+            MorePanel.Children.Add(MenuRow("Screenshot: full screen", "Screenshot", false, () => { ClosePopups(); Screenshot.Take(session); }));
+            MorePanel.Children.Add(MenuRow("Screenshot: select area", "ScreenshotArea", false, () => { ClosePopups(); Screenshot.TakeArea(session); }));
             MorePanel.Children.Add(MenuRow("Hide toolbar (ghost mode)", "Ghost", false, () => { ClosePopups(); session.SetGhost(true); }));
             MorePanel.Children.Add(MenuRow("Highlight cursor", "CursorHighlight", session.S.CursorHighlight, () => { session.SetCursorHighlight(!session.S.CursorHighlight); ClosePopups(); }));
             MorePanel.Children.Add(MenuRow("Dark theme", null, session.S.Dark, () => { session.SetDark(!session.S.Dark); ClosePopups(); }));

@@ -33,6 +33,7 @@ namespace INSpencil
             menu.Items.Add(toolbarItem);
             menu.Items.Add(new WF.ToolStripMenuItem("Clear all ink", null, (o, e) => session.Clear()));
             menu.Items.Add(new WF.ToolStripMenuItem("Screenshot", null, (o, e) => Screenshot.Take(session)));
+            menu.Items.Add(new WF.ToolStripMenuItem("Screenshot: select area", null, (o, e) => Screenshot.TakeArea(session)));
             menu.Items.Add(new WF.ToolStripSeparator());
             menu.Items.Add(haloItem);
             menu.Items.Add(darkItem);

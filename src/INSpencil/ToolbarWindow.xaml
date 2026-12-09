@@ -103,6 +103,13 @@
                 </Border>
             </Popup>
 
+            <Popup x:Name="PopSnap" PlacementTarget="{Binding ElementName=BtnSnap}" Placement="Right"
+                   StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
+                <Border Style="{StaticResource Flyout}">
+                    <StackPanel x:Name="SnapPanel" />
+                </Border>
+            </Popup>
+
             <Popup x:Name="PopMore" PlacementTarget="{Binding ElementName=BtnMore}" Placement="Right"
                    StaysOpen="False" AllowsTransparency="True" PopupAnimation="Fade">
                 <Border Style="{StaticResource Flyout}">
